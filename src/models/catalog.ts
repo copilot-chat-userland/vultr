@@ -33,8 +33,6 @@ const FALLBACK_REASONING_EFFORTS: Readonly<Record<string, {
   readonly efforts: readonly ReasoningEffort[];
   readonly defaultEffort: ReasoningEffort;
 }>> = {
-  "deepseek-v4.1-flash-1017": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
-  "deepseek-v4.1-flash-1017:free": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "glm-5.3": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "glm-5.3-flash": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "kimi-k3.1-pro": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
@@ -46,7 +44,7 @@ const FALLBACK_REASONING_EFFORTS: Readonly<Record<string, {
   "qwen3.8-27b": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "qwen3.8-flash-next": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "qwen3.8-flash-next:free": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
-  "raon-1-mini": { efforts: ["none", "low", "medium", "high", "xhigh", "max"], defaultEffort: "high" },
+  "raon-1-mini": { efforts: ["none", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
 };
 
 /** Display names exactly as the live catalog reports them (verified 2026-12-03). */
@@ -73,16 +71,14 @@ const OFFICIAL_MODEL_NAMES: Readonly<Record<string, string>> = {
  * discovery is unavailable.
  */
 const OFFICIAL_MODEL_COSTS: Readonly<Record<string, ModelCost>> = {
-  "deepseek-v4.1-flash-1017": { input: 0.15, cacheRead: 0.06, output: 0.6 },
-  "deepseek-v4.1-flash-1017:free": { input: 0, output: 0 },
   "glm-5.3": { input: 0.75, cacheRead: 0.52, output: 3 },
   "glm-5.3-flash": { input: 0.1, cacheRead: 0.07, output: 0.35 },
-  "kimi-k3.1-pro": { input: 1.2, cacheRead: 0.3, output: 6 },
+  "kimi-k3.1-pro": { input: 0.9, cacheRead: 0.25, output: 5 },
   "mimo-v2.6-flash": { input: 0.1, cacheRead: 0.05, output: 0.25 },
   "mimo-v2.6-pro": { input: 0.4, cacheRead: 0.25, output: 0.8 },
   "minimax-m3.1-flash": { input: 0.15, cacheRead: 0.1, output: 0.6 },
-  "nemotron-3-nano-omni": { input: 0.1, output: 0.25 },
-  "nemotron-3.5-content-safety": { input: 0.05, output: 0.15 },
+  "nemotron-3-nano-omni": { input: 0.1, cacheRead: 0.07, output: 0.25 },
+  "nemotron-3.5-content-safety": { input: 0.05, cacheRead: 0.03, output: 0.15 },
   "qwen3.8-27b": { input: 0.15, cacheRead: 0.1, output: 1 },
   "qwen3.8-flash-next": { input: 0.1, cacheRead: 0.07, output: 0.2 },
   "qwen3.8-flash-next:free": { input: 0, output: 0 },
@@ -95,8 +91,6 @@ const OFFICIAL_MODEL_COSTS: Readonly<Record<string, ModelCost>> = {
  * the resync automation refreshes them when the service drifts.
  */
 export const FALLBACK_MODEL_METADATA: readonly VultrModelMetadata[] = [
-  model("deepseek-v4.1-flash-1017", 1_048_576, 1_048_576, true),
-  model("deepseek-v4.1-flash-1017:free", 1_048_576, 1_048_576, true),
   model("glm-5.3", 1_048_576, 1_048_576, true),
   model("glm-5.3-flash", 1_048_576, 1_048_576, true),
   model("kimi-k3.1-pro", 1_048_576, 1_048_576, true),
