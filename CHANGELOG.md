@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+### Patch Changes
+
+- 352402d: Publish to the Visual Studio Marketplace with trusted publishing instead of a stored access token. Extension behavior is unchanged.
+
 ## 0.2.2
 
 ### Patch Changes
