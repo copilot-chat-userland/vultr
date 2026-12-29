@@ -4,7 +4,7 @@ Thanks for helping improve Vultr for GitHub Copilot Chat.
 
 ## Before opening work
 
-- Use [Discussions](https://github.com/grikomsn/vultr-copilot-chat/discussions/categories/q-a) for setup and usage questions.
+- Use [Discussions](https://github.com/copilot-chat-userland/vultr/discussions/categories/q-a) for setup and usage questions.
 - Search existing issues before filing a bug or feature request.
 - Report vulnerabilities according to [SECURITY.md](SECURITY.md), not in a public issue.
 - Keep changes focused. Open an issue first when a proposal changes credential storage, provider behavior, or public configuration.
