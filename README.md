@@ -37,7 +37,7 @@ Vultr Inference for Copilot Chat is community-maintained and independent: it is 
 3. Open Copilot Chat, select **Manage Models**, add a **Vultr Inference** provider entry, name it, and enter the key.
 4. Choose any model returned for that key.
 
-To use more than one key, add another **Vultr Inference** entry with a different name. The entry name is its identity: VS Code namespaces each entry's models per group, stores the key securely, and offers key updates on the entry. Use **Vultr Inference: Manage Connection** to refresh models, test inference, or show usage. Deleting an entry removes its VS Code-owned credential.
+To use more than one key, add another **Vultr Inference** entry with a different name. VS Code offers key updates on the entry, and deleting an entry removes its VS Code-owned credential.
 
 Context token counts are estimates. Tool-result text, tool arguments, thinking, and image inputs are included in context budgeting. If the service rejects a full context window, run `/compact` in Copilot Chat, reduce attachments or tool output, or start a new chat.
 
