@@ -48,7 +48,7 @@ The script `require()`s compiled `out/` modules, so run `npm run compile` first 
 
 ## Shared kit
 
-`src/kit/` is the [copilot-chat-kit](https://github.com/grikomsn/copilot-chat-kit) git submodule shared by every Copilot Chat provider extension. It compiles and tests with this repository (`npm test` runs its colocated tests too), so a fresh clone needs `git clone --recurse-submodules` or `git submodule update --init`.
+`src/kit/` is the [copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule shared by every Copilot Chat provider extension. It compiles and tests with this repository (`npm test` runs its colocated tests too), so a fresh clone needs `git clone --recurse-submodules` or `git submodule update --init`.
 
 - Change shared behavior in the kit repository, push it, then run `git submodule update --remote src/kit` here and commit the bump.
 - Keep provider quirks (auth, dialect extensions, cost tables, usage domains) in this repository; configure kit modules through their options instead of editing them in place.

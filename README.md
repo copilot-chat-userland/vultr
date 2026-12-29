@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/grikomsn/vultr-copilot-chat/main/assets/cover.jpg" alt="Vultr Inference and GitHub Copilot" width="960">
+  <img src="https://raw.githubusercontent.com/copilot-chat-userland/vultr/main/assets/cover.jpg" alt="Vultr Inference and GitHub Copilot" width="960">
 </p>
 
 <h1 align="center">Vultr Inference for GitHub Copilot Chat</h1>
@@ -8,8 +8,8 @@
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=grikomsn.vultr-copilot-chat"><img src="https://img.shields.io/visual-studio-marketplace/v/grikomsn.vultr-copilot-chat?style=flat-square&logo=visualstudiocode&label=Marketplace" alt="Visual Studio Marketplace version"></a>
-  <a href="https://github.com/grikomsn/vultr-copilot-chat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/grikomsn/vultr-copilot-chat/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
-  <a href="https://github.com/grikomsn/vultr-copilot-chat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/grikomsn/vultr-copilot-chat?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/copilot-chat-userland/vultr/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/copilot-chat-userland/vultr/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <a href="https://github.com/copilot-chat-userland/vultr/blob/main/LICENSE"><img src="https://img.shields.io/github/license/copilot-chat-userland/vultr?style=flat-square" alt="MIT license"></a>
 </p>
 
 This extension is a native VS Code `LanguageModelChatProvider`. It validates your Vultr Inference API key, discovers the hosted models available to it, and streams OpenAI-compatible chat completions directly from `https://api.vultrinference.com/v1` into Copilot Chat.
@@ -50,12 +50,12 @@ Context token counts are estimates. Tool-result text, tool arguments, thinking, 
 
 ## Related projects
 
-- [Ampersand Bridge for Copilot Chat](https://github.com/grikomsn/ampersand-bridge-copilot-chat) — Use ai& models in Copilot Chat with your own API key.
-- [Codex Bridge for Copilot Chat](https://github.com/grikomsn/openai-oauth-copilot-chat) — Use OpenAI Codex models in Copilot Chat with a ChatGPT Plus or Pro subscription.
-- [Grok for GitHub Copilot Chat](https://github.com/grikomsn/grok-copilot-chat) — Use xAI Grok models directly from the GitHub Copilot Chat model picker.
-- [Inco for GitHub Copilot Chat](https://github.com/grikomsn/inco-copilot-chat) — Use Inco AI models directly from the GitHub Copilot Chat model picker.
-- [Ollama Cloud for GitHub Copilot Chat](https://github.com/grikomsn/ollama-cloud-copilot-chat) — Use Ollama Cloud models with native thinking and tool support.
-- [OpenCode for GitHub Copilot Chat](https://github.com/grikomsn/opencode-copilot-chat) — Use OpenCode Zen, Go, and Console models from the model picker.
-- [Orvix for GitHub Copilot Chat](https://github.com/grikomsn/orvix-copilot-chat) — Use Orvix managed and BYOK models directly from the GitHub Copilot Chat model picker.
+- [Ampersand Bridge for Copilot Chat](https://github.com/copilot-chat-userland/ampersand-bridge) — Use ai& models in Copilot Chat with your own API key.
+- [Codex Bridge for Copilot Chat](https://github.com/copilot-chat-userland/codex-bridge) — Use OpenAI Codex models in Copilot Chat with a ChatGPT Plus or Pro subscription.
+- [Grok for GitHub Copilot Chat](https://github.com/copilot-chat-userland/grok) — Use xAI Grok models directly from the GitHub Copilot Chat model picker.
+- [Inco for GitHub Copilot Chat](https://github.com/copilot-chat-userland/inco) — Use Inco AI models directly from the GitHub Copilot Chat model picker.
+- [Ollama Cloud for GitHub Copilot Chat](https://github.com/copilot-chat-userland/ollama-cloud) — Use Ollama Cloud models with native thinking and tool support.
+- [OpenCode for GitHub Copilot Chat](https://github.com/copilot-chat-userland/opencode) — Use OpenCode Zen, Go, and Console models from the model picker.
+- [Orvix for GitHub Copilot Chat](https://github.com/copilot-chat-userland/orvix) — Use Orvix managed and BYOK models directly from the GitHub Copilot Chat model picker.
 
 Unofficial project; not affiliated with Vultr, GitHub, or Microsoft. Vultr Inference usage limits and charges still apply. Licensed under [MIT](LICENSE).
