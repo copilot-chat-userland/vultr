@@ -82,8 +82,8 @@
         },
         "vultrCopilot.inlineSuggestionsModel": {
           "type": "string",
-          "default": "deepseek-v4.1-flash-1017:free",
-          "description": "Model id used for inline completions. The free DeepSeek flash route is the measured fastest low-latency default; the Set Inline Suggestions Model command lists vetted candidates. An empty value falls back to the default."
+          "default": "deepseek-v4.1-flash-1214:free",
+          "description": "Model id used for inline completions. The default is the free DeepSeek flash route; the Set Inline Suggestions Model command lists vetted candidates. An empty value falls back to the default."
         },
         "vultrCopilot.inlineSuggestionsChatInput": {
           "type": "boolean",

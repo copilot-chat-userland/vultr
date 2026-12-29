@@ -4,8 +4,8 @@ import { parseCatalogSnapshots } from "./cache";
 import { modelFamily } from "./family";
 
 const valid = {
-  id: "deepseek-v4.1-flash-1017",
-  name: "DeepSeek V4.1 Flash 1017",
+  id: "deepseek-v4.1-flash-1214",
+  name: "DeepSeek V4.1 Flash 1214",
   version: "unknown",
   contextLength: 1_048_576,
   maxOutputTokens: 1_048_576,
@@ -37,7 +37,7 @@ test("drops the whole entry when any model row is malformed", () => {
 });
 
 test("names the family from the leading token", () => {
-  assert.equal(modelFamily("deepseek-v4.1-flash-1017"), "deepseek");
+  assert.equal(modelFamily("deepseek-v4.1-flash-1214"), "deepseek");
   assert.equal(modelFamily("qwen3.8-27b"), "qwen3.8");
   assert.equal(modelFamily(""), "vultr");
 });

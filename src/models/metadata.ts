@@ -29,7 +29,7 @@ const MODELS_DEV_ALIASES: Readonly<Record<string, string>> = {
   "nemotron-3-nano-omni-30b-a3b-reasoning": "nemotron-3-nano-omni",
   "mimo-v2.6-flash-rl": "mimo-v2.6-flash",
   "mimo-v2.6-pro-rl": "mimo-v2.6-pro",
-  "deepseek-v4.1-flash": "deepseek-v4.1-flash-1017",
+  "deepseek-v4.1-flash": "deepseek-v4.1-flash-1214",
 };
 
 export function canonicalModelsDevId(id: string): string {

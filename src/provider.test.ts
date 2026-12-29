@@ -42,7 +42,7 @@ function json(value: unknown): Response {
 
 const EMPTY_USAGE = { usage: { current_month: { chat_usage: [] }, previous_month: { chat_usage: [] } } };
 
-function setup(stream: string, catalog: unknown = { data: [{ id: "deepseek-v4.1-flash-1017" }] }, options: {
+function setup(stream: string, catalog: unknown = { data: [{ id: "deepseek-v4.1-flash-1214" }] }, options: {
   holdOpen?: boolean; usageStatus?: number;
 } = {}): {
   provider: InstanceType<typeof Provider>; requests: RequestInit[]; cancelled: () => boolean;
@@ -88,7 +88,7 @@ test("uses the native entry key and validates the streamed answer", async () => 
   assert.equal((requests[0].headers as Record<string, string>).Authorization, "Bearer entry-fixture");
   assert.equal((parts.at(-1) as TextPart).value, "ok");
   const body = JSON.parse(String(requests[0].body));
-  assert.equal(body.model, "deepseek-v4.1-flash-1017");
+  assert.equal(body.model, "deepseek-v4.1-flash-1214");
   assert.equal(body.reasoning_effort, "high");
   assert.equal(body.stream_options.include_usage, true);
 });
@@ -98,7 +98,7 @@ test("never sends the API key to the public catalog", async () => {
   const fetchImpl: typeof fetch = async (url, init) => {
     seen.push({ url: String(url), authorization: new Headers(init?.headers).get("Authorization") });
     if (url === VULTR_ENDPOINTS.usage) return json(EMPTY_USAGE);
-    if (url === VULTR_ENDPOINTS.models) return json({ data: [{ id: "deepseek-v4.1-flash-1017" }] });
+    if (url === VULTR_ENDPOINTS.models) return json({ data: [{ id: "deepseek-v4.1-flash-1214" }] });
     throw new Error(`unexpected fetch ${String(url)}`);
   };
   const provider = new Provider(output, "fixture-agent", undefined, undefined, fetchImpl);

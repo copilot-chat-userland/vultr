@@ -35,7 +35,7 @@ The public `/v1/models` catalog ignores API keys, so the extension confirms each
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `vultrCopilot.inlineSuggestions` | `false` | Opt-in ghost-text inline completions |
-| `vultrCopilot.inlineSuggestionsModel` | `deepseek-v4.1-flash-1017:free` | Model for inline completions (measured fastest default) |
+| `vultrCopilot.inlineSuggestionsModel` | `deepseek-v4.1-flash-1214:free` | Model for inline completions (free, reasoning off) |
 | `vultrCopilot.inlineSuggestionsChatInput` | `false` | Also offer completions inside the Copilot Chat prompt box |
 | `vultrCopilot.inlineSuggestionsDebounceMs` | `300` | Typing debounce before a completion request |
 | `vultrCopilot.inlineSuggestionsTimeoutMs` | `3000` | Per-request inline timeout |

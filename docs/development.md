@@ -35,10 +35,10 @@ npm run compile
 node --env-file=.env scripts/probe-models.mjs --tools --report-file /tmp/vultr-probes.json
 ```
 
-Two catalog errors found this way (add `none`, drop `minimal` for `raon-1-mini`)
-are encoded in `src/models/efforts.ts` and applied by both discovery and
+The catalog error found this way (it omits `none`)
+is encoded in `src/models/efforts.ts` and applied by both discovery and
 `npm run refresh-models`. Re-run the probe and update that file's date before
-changing a table.
+changing the table.
 
 ## Model resync
 

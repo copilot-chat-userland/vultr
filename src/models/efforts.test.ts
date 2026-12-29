@@ -4,15 +4,15 @@ import { applyVerifiedEfforts } from "./efforts";
 
 test("adds the accepted reasoning-off value the catalog omits", () => {
   assert.deepEqual(
-    applyVerifiedEfforts("deepseek-v4.1-flash-1017", ["minimal", "low", "medium", "high", "xhigh", "max", "ultra"]),
+    applyVerifiedEfforts("deepseek-v4.1-flash-1214", ["minimal", "low", "medium", "high", "xhigh", "max", "ultra"]),
     ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"],
   );
 });
 
-test("removes an advertised effort the API rejects", () => {
+test("keeps every advertised effort alongside the added value", () => {
   assert.deepEqual(
-    applyVerifiedEfforts("raon-1-mini", ["minimal", "low", "medium", "high", "xhigh", "max"]),
-    ["none", "low", "medium", "high", "xhigh", "max"],
+    applyVerifiedEfforts("raon-1-mini", ["minimal", "low", "medium", "high", "xhigh", "max", "ultra"]),
+    ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"],
   );
 });
 
