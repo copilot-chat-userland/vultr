@@ -48,11 +48,7 @@ The script `require()`s compiled `out/` modules, so run `npm run compile` first 
 
 ## Shared kit
 
-`src/kit/` is the [copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule shared by every Copilot Chat provider extension. It compiles and tests with this repository (`npm test` runs its colocated tests too), so a fresh clone needs `git clone --recurse-submodules` or `git submodule update --init`.
-
-- Change shared behavior in the kit repository, push it, then run `git submodule update --remote src/kit` here and commit the bump.
-- Keep provider quirks (auth, dialect extensions, cost tables, usage domains) in this repository; configure kit modules through their options instead of editing them in place.
-- Dependabot proposes kit bumps weekly; CI checks out submodules.
+`src/kit/` is the [copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule shared by every Copilot Chat provider extension, so a fresh clone needs `git clone --recurse-submodules` or `git submodule update --init`. [Developing an extension](https://github.com/copilot-chat-userland/kit/blob/main/docs/extension-development.md#shared-kit) covers bumping the kit and what belongs there instead of in this repository.
 
 ## Architecture
 
@@ -113,9 +109,7 @@ User-visible changes include a Changeset:
 npm run changeset
 ```
 
-Changesets maintains a version PR on `main`. Merging that PR publishes to the Visual Studio Marketplace with trusted publishing (GitHub Actions OIDC, no stored token) and attaches the VSIX to a GitHub release. Existing version tags prevent duplicate publication; the version command synchronizes the lockfile.
-
-The package contains compiled runtime files, Marketplace metadata, the changelog, license, README, and icon. Source, tests, maps, repository automation, docs, secrets, and local artifacts are excluded by `.vscodeignore`.
+Merging the version pull request publishes `grikomsn.vultr-copilot-chat` to the Visual Studio Marketplace and attaches the VSIX to a GitHub release. [Release workflow](https://github.com/copilot-chat-userland/kit/blob/main/docs/extension-development.md#release-workflow) covers the shared pipeline and what the package contains.
 
 ## References
 
