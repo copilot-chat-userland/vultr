@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+### Patch Changes
+
+- 9c1d904: Point repository, support, and documentation links at the new `copilot-chat-userland/vultr` home. The Marketplace extension ID is unchanged.
+
 ## 0.2.1
 
 ### Patch Changes
