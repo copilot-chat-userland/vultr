@@ -45,8 +45,8 @@ const payload = {
 
 test("normalizes the models.dev Vultr provider onto canonical live ids", () => {
   const snapshot = normalizeModelsDevSnapshot(payload, 1);
-  assert.deepEqual(snapshot.models["deepseek-v4.1-flash-1017"], {
-    id: "deepseek-v4.1-flash-1017",
+  assert.deepEqual(snapshot.models["deepseek-v4.1-flash-1214"], {
+    id: "deepseek-v4.1-flash-1214",
     contextLength: 1_048_576,
     maxOutputTokens: 384_000,
     imageInput: true,
@@ -55,7 +55,7 @@ test("normalizes the models.dev Vultr provider onto canonical live ids", () => {
   });
   assert.equal(snapshot.models["nemotron-3-nano-omni"]?.description, "Omni reasoning model");
   // models.dev is never treated as a reasoning-effort source.
-  assert.equal("reasoningOptions" in (snapshot.models["deepseek-v4.1-flash-1017"] ?? {}), false);
+  assert.equal("reasoningOptions" in (snapshot.models["deepseek-v4.1-flash-1214"] ?? {}), false);
 });
 
 test("maps aliased slugs and leaves exact ids unchanged", () => {
@@ -78,11 +78,11 @@ test("persists metadata and falls back to the snapshot after a refresh failure",
     },
     () => 1,
   );
-  assert.equal((await metadata.getOrRefresh()).models["deepseek-v4.1-flash-1017"]?.contextLength, 1_048_576);
+  assert.equal((await metadata.getOrRefresh()).models["deepseek-v4.1-flash-1214"]?.contextLength, 1_048_576);
   const stale = new ModelsDevMetadata(
     cache,
     async () => new Response("down", { status: 503 }),
     () => 99_999_999,
   );
-  assert.equal((await stale.refresh()).models["deepseek-v4.1-flash-1017"]?.contextLength, 1_048_576);
+  assert.equal((await stale.refresh()).models["deepseek-v4.1-flash-1214"]?.contextLength, 1_048_576);
 });

@@ -14,7 +14,7 @@ const usagePayload = {
     current_month: {
       chat_usage: [
         { model: "glm-5.3-flash", input_tokens: 5744, output_tokens: 4372 },
-        { model: "deepseek-v4.1-flash-1017", input_tokens: 100, output_tokens: 50 },
+        { model: "deepseek-v4.1-flash-1214", input_tokens: 100, output_tokens: 50 },
       ],
       tts: 0,
       chat: 0,
@@ -27,7 +27,7 @@ test("aggregates the monthly per-model usage payload", () => {
   assert.deepEqual(accountUsageFromPayload(usagePayload), {
     currentMonth: {
       models: [
-        { modelId: "deepseek-v4.1-flash-1017", inputTokens: 100, outputTokens: 50 },
+        { modelId: "deepseek-v4.1-flash-1214", inputTokens: 100, outputTokens: 50 },
         { modelId: "glm-5.3-flash", inputTokens: 5744, outputTokens: 4372 },
       ],
       inputTokens: 5844,

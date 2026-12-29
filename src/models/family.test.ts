@@ -3,7 +3,7 @@ import test from "node:test";
 import { modelFamily } from "./family";
 
 test("names the family from the leading token", () => {
-  assert.equal(modelFamily("deepseek-v4.1-flash-1017"), "deepseek");
+  assert.equal(modelFamily("deepseek-v4.1-flash-1214"), "deepseek");
   assert.equal(modelFamily("qwen3.8-27b"), "qwen3.8");
   assert.equal(modelFamily("glm-5.3-flash:free"), "glm");
 });

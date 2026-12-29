@@ -20,12 +20,12 @@ export interface InlineModelCandidate {
 
 export const INLINE_MODEL_CANDIDATES: readonly InlineModelCandidate[] = [
   {
-    id: "deepseek-v4.1-flash-1017:free",
+    id: "deepseek-v4.1-flash-1214:free",
     badge: "★ default · free tier",
     detail: "Zero-cost flash route; reasoning runs at the lightest listed effort.",
   },
   {
-    id: "deepseek-v4.1-flash-1017",
+    id: "deepseek-v4.1-flash-1214",
     badge: "paid · low cost",
     detail: "Paid flash tier with the same speed profile as the free route.",
   },

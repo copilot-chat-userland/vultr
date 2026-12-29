@@ -10,7 +10,7 @@ import {
 
 test("bundled fallback preserves contexts, prices and reasoning controls", () => {
   assert.equal(FALLBACK_MODEL_METADATA.length, 14);
-  const deepseek = FALLBACK_MODEL_METADATA.find((model) => model.id === "deepseek-v4.1-flash-1017")!;
+  const deepseek = FALLBACK_MODEL_METADATA.find((model) => model.id === "deepseek-v4.1-flash-1214")!;
   assert.equal(deepseek.contextLength, 1_048_576);
   assert.equal(deepseek.imageInput, true);
   assert.deepEqual(deepseek.reasoningEfforts, ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"]);
@@ -18,22 +18,21 @@ test("bundled fallback preserves contexts, prices and reasoning controls", () =>
   const safety = FALLBACK_MODEL_METADATA.find((model) => model.id === "nemotron-3.5-content-safety")!;
   assert.deepEqual(safety.reasoningEfforts, ["none", "minimal", "low", "medium", "high", "xhigh", "max"]);
   assert.equal(safety.toolCalling, false);
-  // Efficient + catalog correction: raon-1-mini drops the rejected minimal.
   const raon = FALLBACK_MODEL_METADATA.find((model) => model.id === "raon-1-mini")!;
-  assert.deepEqual(raon.reasoningEfforts, ["none", "low", "medium", "high", "xhigh", "max"]);
+  assert.deepEqual(raon.reasoningEfforts, ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"]);
 });
 
 test("formats readable names and prefers the official catalog names", () => {
-  assert.equal(formatModelName("deepseek-v4.1-flash-1017"), "DeepSeek V4.1 Flash 1017");
-  assert.equal(formatModelName("deepseek-v4.1-flash-1017:free"), "DeepSeek V4.1 Flash 1017 (free)");
+  assert.equal(formatModelName("deepseek-v4.1-flash-1214"), "DeepSeek V4.1 Flash 1214");
+  assert.equal(formatModelName("deepseek-v4.1-flash-1214:free"), "DeepSeek V4.1 Flash 1214 (free)");
   assert.equal(formatModelName("qwen3.8-27b"), "Qwen 3.8 27B");
   // Unknown ids fall back to title-casing without a lookup table.
   assert.equal(formatModelName("synthetic-chat-model:fast"), "Synthetic Chat Model Fast");
 });
 
 test("filters the service's non-chat routes from the picker", () => {
-  assert.equal(isVultrChatModel("deepseek-v4.1-flash-1017"), true);
-  assert.equal(isVultrChatModel("deepseek-v4.1-flash-1017:free"), true);
+  assert.equal(isVultrChatModel("deepseek-v4.1-flash-1214"), true);
+  assert.equal(isVultrChatModel("deepseek-v4.1-flash-1214:free"), true);
   assert.equal(isVultrChatModel("qwen3-embedding-4b"), false);
   assert.equal(isVultrChatModel("qwen-image-2.1"), false);
   assert.equal(isVultrChatModel("whisper-large-v3-turbo"), false);

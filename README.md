@@ -28,7 +28,7 @@ Vultr Inference for Copilot Chat is community-maintained and independent: it is 
 - Bounded retries for pre-stream transient failures only
 - Subscription usage from the authenticated `/v1/usage` endpoint, plus device-local spend estimates
 - models.dev enrichment for capability metadata the live catalog omits
-- Opt-in fill-in-the-middle inline suggestions with a measured-fast reasoning-off default
+- Opt-in fill-in-the-middle inline suggestions with a reasoning-off default
 
 ## Quick start
 

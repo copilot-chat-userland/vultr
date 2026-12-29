@@ -4,7 +4,7 @@
 
 `GET https://api.vultrinference.com/v1/models?format=openrouter&output_modalities=text` returns the public catalog in OpenRouter's shape. This endpoint needs no API key. Live names, context windows, prices, input modalities, and reasoning-effort lists override the bundled fallback. Model IDs are sent unchanged; VS Code namespaces them per provider-entry group.
 
-The catalog currently lists fourteen chat routes across DeepSeek V4.1 Flash 1017 (paid and free), GLM 5.3, GLM 5.3 Flash, Kimi K3.1 Pro, MiMo V2.6 Flash and Pro, MiniMax M3.1 Flash, Nemotron 3 Nano Omni, Nemotron 3.5 Content Safety, Qwen 3.8 27B, Qwen 3.8 Flash Next (paid and free), and Raon-1 mini. Most advertise a 1,048,576-token context; the Nemotron, Qwen, and Raon routes advertise 131,072–262,144. Image input is enabled only when the live `architecture.input_modalities` includes `image`.
+The bundled fallback covers fourteen chat routes across DeepSeek V4.1 Flash 1214 (paid and free), GLM 5.3, GLM 5.3 Flash, Kimi K3.1 Pro, MiMo V2.6 Flash and Pro, MiniMax M3.1 Flash, Nemotron 3 Nano Omni, Nemotron 3.5 Content Safety, Qwen 3.8 27B, Qwen 3.8 Flash Next (paid and free), and Raon-1 mini. Most advertise a 1,048,576-token context; the Nemotron, Qwen, and Raon routes advertise 131,072–262,144. Image input is enabled only when the live `architecture.input_modalities` includes `image`.
 
 The extension requests up to 32,768 output tokens by default and caps that against each model's advertised maximum. Set `vultrCopilot.maxOutputTokens` to reserve a different budget; `0` keeps the default.
 
@@ -13,20 +13,16 @@ A successful empty catalog stays empty. An invalid key lists no models. Transien
 ## Reasoning efforts
 
 Vultr exposes a per-model `reasoning.supported_efforts` list. The extension uses
-that list as authoritative but applies **two probe-verified corrections**,
-measured on **2026-12-03** by sending every effort to every chat route
-(`npm run probe-models`):
-
-1. `none` is accepted by **every** route and stops reasoning on DeepSeek, Kimi,
-   MiMo, Qwen, Nemotron, and Raon, yet the catalog omits it everywhere. The
-   extension adds `none` so a reasoning-off control (and fast inline
-   completions) is possible.
-2. `raon-1-mini` advertises `minimal`, but the API rejects it with HTTP 400; the
-   extension removes it.
+that list as authoritative but applies **one probe-verified correction**,
+measured by sending every effort to each route (`npm run probe-models`;
+DeepSeek and Raon on **2026-12-29**, the rest on **2026-12-03**): `none` is
+accepted by **every** probed route and stops reasoning on DeepSeek, Kimi, MiMo,
+Qwen, Nemotron, and Raon, yet the catalog omits it. The extension adds `none` so
+a reasoning-off control (and fast inline completions) is possible.
 
 Nothing else is widened, and a newly added route is left exactly as its live
-list says until it is probed. Corrections live in `src/models/efforts.ts` and
-survive `npm run refresh-models`. The model picker shows a **Reasoning Effort**
+list says until it is probed. The correction lives in `src/models/efforts.ts` and
+survives `npm run refresh-models`. The model picker shows a **Reasoning Effort**
 selection restricted to the corrected list, defaulting to the workspace value
 (`vultrCopilot.reasoningEffort`) when accepted, else the model's own default.
 
@@ -34,8 +30,8 @@ Observed behavior at `reasoning_effort` extremes:
 
 - `none` disables reasoning on DeepSeek, Kimi, MiMo, Qwen, Nemotron, and Raon.
   GLM 5.3 and GLM 5.3 Flash accept `none`/`minimal` but still emit reasoning.
-- `ultra` is the deepest tier; Nemotron 3 Nano Omni, Nemotron 3.5 Content
-  Safety, and Raon-1 mini reject it with HTTP 400, so it is absent from their
+- `ultra` is the deepest tier; Nemotron 3 Nano Omni and Nemotron 3.5
+  Content Safety reject it with HTTP 400, so it is absent from their
   lists.
 - Reasoning streams under `delta.reasoning`; non-stream replies put it in
   `message.reasoning`. `usage.completion_tokens_details.reasoning_tokens` counts
@@ -80,11 +76,12 @@ Retries are pre-stream only: HTTP `429`, `502`, `503`, and `504`, plus connectio
 `vultrCopilot.inlineSuggestions` is opt-in and off by default. When enabled,
 each keystroke debounces and sends a bounded fill-in-the-middle request (fixed
 prefix lines and a bounded suffix) to `/v1/chat/completions` on the configured
-model, with `reasoning_effort: "none"` so the answer is immediate. The free
-DeepSeek flash route is the measured fastest default (~0.44s for a short
-completion with zero reasoning tokens). At `minimal` that same model spends the
-entire token budget thinking and returns empty ghost text, which is why
-reasoning-off is required rather than merely preferred.
+model, with `reasoning_effort: "none"` so the answer is immediate. The default is
+the free DeepSeek flash route (~1.5s median for a short completion on
+2026-12-29, with zero reasoning tokens); the free Qwen 3.8 Flash Next route
+measured ~0.7s. At `minimal` the DeepSeek route takes several seconds, past the
+default 3-second timeout, which is why reasoning-off is required rather than
+merely preferred. Saved `deepseek-v4.1-flash-1017` ids use their 1214 successor.
 
 Hidden reasoning deltas are discarded so they can never leak into ghost text,
 and upstream error bodies are never surfaced or logged. The default model and

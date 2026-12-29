@@ -19,13 +19,13 @@ async function run() {
     if (path.endsWith("/usage")) {
       if (usageDenied) return new Response("denied", { status: 401 });
       const key = authorization === "Bearer synthetic_a" ? 111 : 222;
-      return Response.json({ usage: { current_month: { chat_usage: [{ model: "deepseek-v4.1-flash-1017", input_tokens: key, output_tokens: 5 }] } } });
+      return Response.json({ usage: { current_month: { chat_usage: [{ model: "deepseek-v4.1-flash-1214", input_tokens: key, output_tokens: 5 }] } } });
     }
     if (path.includes("/models?")) {
       assert.equal(authorization, null, "the public catalog never receives a key");
       return Response.json({ data: directoryEmpty ? [] : [
         {
-          id: "deepseek-v4.1-flash-1017", name: "DeepSeek V4.1 Flash 1017", context_length: 32768,
+          id: "deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214", context_length: 32768,
           top_provider: { max_completion_tokens: 4096 }, architecture: { input_modalities: ["text"] },
           pricing: { prompt: "0.00000015", completion: "0.0000006" }, supported_parameters: ["tools"],
           reasoning: { supported_efforts: ["high", "max"] },
@@ -70,9 +70,9 @@ async function run() {
   try {
     const aModels = await prepare("synthetic_a");
     const bModels = await prepare("synthetic_b");
-    const a = aModels.find((model) => model.rawModelId === "deepseek-v4.1-flash-1017");
+    const a = aModels.find((model) => model.rawModelId === "deepseek-v4.1-flash-1214");
     const b = bModels.find((model) => model.rawModelId === "synthetic-byok");
-    assert.equal(a.id, "deepseek-v4.1-flash-1017", "Model ids are raw hosted ids; the host namespaces per group");
+    assert.equal(a.id, "deepseek-v4.1-flash-1214", "Model ids are raw hosted ids; the host namespaces per group");
     assert.notEqual(a.credentialRef, b.credentialRef);
     assert.equal(provider.getFeatureApiKey(), "synthetic_b", "Active key follows the most recent provisioning");
     const output = [];
@@ -83,7 +83,7 @@ async function run() {
     assert.equal(new Set(calls.map((part) => part.callId)).size, 3);
     assert.equal(output[1].metadata.vscode_reasoning_done, true);
     assert.equal(sent.at(-1).authorization, "Bearer synthetic_a");
-    assert.equal(sent.at(-1).body.model, "deepseek-v4.1-flash-1017");
+    assert.equal(sent.at(-1).body.model, "deepseek-v4.1-flash-1214");
     assert.equal(sent.at(-1).body.reasoning_effort, "high");
     const history = [vscode.LanguageModelChatMessage.User("synthetic prompt"), vscode.LanguageModelChatMessage.Assistant(calls),
       vscode.LanguageModelChatMessage.User(calls.map((call) => new vscode.LanguageModelToolResultPart(call.callId,

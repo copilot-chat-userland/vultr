@@ -18,12 +18,12 @@ export const INLINE_PREFIX_LINES_SETTING = "inlineSuggestionsPrefixLines";
 export const INLINE_SUFFIX_CHARS_SETTING = "inlineSuggestionsSuffixChars";
 
 /**
- * Low-latency default: the free DeepSeek flash route, measured fastest at
- * reasoning-off (`reasoning_effort: "none"`) on 2026-12-03 (~0.44s total, zero
- * reasoning tokens). Reasoning-off matters: at `minimal` the same model spends
- * the whole 128-token budget thinking and returns empty ghost text.
+ * Low-latency default: the free DeepSeek flash route at reasoning-off
+ * (`reasoning_effort: "none"`), measured at a ~1.5s median with zero reasoning
+ * tokens on 2026-12-29. Reasoning-off matters: at `minimal` the same model
+ * takes several seconds, past the default inline timeout.
  */
-export const DEFAULT_INLINE_MODEL = "deepseek-v4.1-flash-1017:free";
+export const DEFAULT_INLINE_MODEL = "deepseek-v4.1-flash-1214:free";
 
 export const DEFAULT_INLINE_DEBOUNCE_MS = 300;
 export const DEFAULT_INLINE_TIMEOUT_MS = 3_000;
@@ -32,10 +32,19 @@ export const DEFAULT_INLINE_PREFIX_LINES = 10;
 export const DEFAULT_INLINE_SUFFIX_CHARS = 300;
 export const DEFAULT_INLINE_SUGGESTIONS_CHAT_INPUT = false;
 
-/** The configured inline model, trimmed; empty falls back to the default. */
+/**
+ * Retired ids a user may have saved. They left the catalog, so no reasoning
+ * efforts resolve for them and suggestions would run with reasoning on.
+ */
+const RETIRED_INLINE_MODELS: Readonly<Record<string, string>> = {
+  "deepseek-v4.1-flash-1017": "deepseek-v4.1-flash-1214",
+  "deepseek-v4.1-flash-1017:free": "deepseek-v4.1-flash-1214:free",
+};
+
+/** The configured inline model, trimmed; retired ids map to their successor and empty falls back to the default. */
 export function inlineModelId(configured: string | undefined): string {
   const id = configured?.trim();
-  return id ? id : DEFAULT_INLINE_MODEL;
+  return id ? RETIRED_INLINE_MODELS[id] ?? id : DEFAULT_INLINE_MODEL;
 }
 
 export function clampNumber(value: unknown, fallback: number, min: number, max: number): number {

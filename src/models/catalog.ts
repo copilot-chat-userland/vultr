@@ -33,6 +33,8 @@ const FALLBACK_REASONING_EFFORTS: Readonly<Record<string, {
   readonly efforts: readonly ReasoningEffort[];
   readonly defaultEffort: ReasoningEffort;
 }>> = {
+  "deepseek-v4.1-flash-1214": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
+  "deepseek-v4.1-flash-1214:free": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "glm-5.3": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "glm-5.3-flash": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "kimi-k3.1-pro": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
@@ -44,13 +46,13 @@ const FALLBACK_REASONING_EFFORTS: Readonly<Record<string, {
   "qwen3.8-27b": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "qwen3.8-flash-next": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
   "qwen3.8-flash-next:free": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
-  "raon-1-mini": { efforts: ["none", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
+  "raon-1-mini": { efforts: ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"], defaultEffort: "high" },
 };
 
-/** Display names exactly as the live catalog reports them (verified 2026-12-03). */
+/** Display names exactly as the live catalog reports them (verified 2026-12-29). */
 const OFFICIAL_MODEL_NAMES: Readonly<Record<string, string>> = {
-  "deepseek-v4.1-flash-1017": "DeepSeek V4.1 Flash 1017",
-  "deepseek-v4.1-flash-1017:free": "DeepSeek V4.1 Flash 1017 (free)",
+  "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214",
+  "deepseek-v4.1-flash-1214:free": "DeepSeek V4.1 Flash 1214 (free)",
   "glm-5.3": "GLM 5.3",
   "glm-5.3-flash": "GLM 5.3 Flash",
   "kimi-k3.1-pro": "Kimi K3.1 Pro",
@@ -67,10 +69,12 @@ const OFFICIAL_MODEL_NAMES: Readonly<Record<string, string>> = {
 
 /**
  * Bundled USD-per-1M-token prices captured from the public catalog on
- * 2026-12-03. Live pricing always wins; these only fill a fallback picker when
+ * 2026-12-29. Live pricing always wins; these only fill a fallback picker when
  * discovery is unavailable.
  */
 const OFFICIAL_MODEL_COSTS: Readonly<Record<string, ModelCost>> = {
+  "deepseek-v4.1-flash-1214": { input: 0.15, cacheRead: 0.06, output: 0.6 },
+  "deepseek-v4.1-flash-1214:free": { input: 0, output: 0 },
   "glm-5.3": { input: 0.75, cacheRead: 0.52, output: 3 },
   "glm-5.3-flash": { input: 0.1, cacheRead: 0.07, output: 0.35 },
   "kimi-k3.1-pro": { input: 0.9, cacheRead: 0.25, output: 5 },
@@ -87,10 +91,12 @@ const OFFICIAL_MODEL_COSTS: Readonly<Record<string, ModelCost>> = {
 
 /**
  * Bundled public fallback metadata captured from the live text catalog on
- * 2026-12-03. Live discovery replaces these rows for the active credential, and
+ * 2026-12-29. Live discovery replaces these rows for the active credential, and
  * the resync automation refreshes them when the service drifts.
  */
 export const FALLBACK_MODEL_METADATA: readonly VultrModelMetadata[] = [
+  model("deepseek-v4.1-flash-1214", 1_048_576, 1_048_576, true),
+  model("deepseek-v4.1-flash-1214:free", 1_048_576, 1_048_576, true),
   model("glm-5.3", 1_048_576, 1_048_576, true),
   model("glm-5.3-flash", 1_048_576, 1_048_576, true),
   model("kimi-k3.1-pro", 1_048_576, 1_048_576, true),
@@ -204,9 +210,8 @@ function modelMetadataFromApi(
   const liveList = liveEfforts !== undefined
     ? sortReasoningEfforts(liveEfforts.filter(isReasoningEffort))
     : reasoning === undefined ? fallback?.reasoningEfforts : undefined;
-  // The live list is authoritative, minus two probe-verified catalog errors
-  // (see models/efforts.ts): `none` is accepted everywhere, and raon-1-mini
-  // does not accept `minimal`.
+  // The live list is authoritative, plus the probe-verified `none` it omits
+  // (see models/efforts.ts).
   const reasoningEfforts = applyVerifiedEfforts(id, liveList);
   const defaultReasoningEffort = reasoningEfforts?.length
     ? fallback?.defaultReasoningEffort && reasoningEfforts.includes(fallback.defaultReasoningEffort)
@@ -268,7 +273,7 @@ function officialName(id: string): string {
   return OFFICIAL_MODEL_NAMES[id] ?? titleCase(id);
 }
 
-/** Title-cases ids such as `deepseek-v4.1-flash-1017:free` without a model table. */
+/** Title-cases ids such as `deepseek-v4.1-flash-1214:free` without a model table. */
 function titleCase(id: string): string {
   return id
     .split(/[-_:\s]+/)

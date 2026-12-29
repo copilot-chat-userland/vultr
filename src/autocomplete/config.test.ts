@@ -15,7 +15,7 @@ import {
 
 test("keeps the configuration section and opt-in model stable", () => {
   assert.equal(CONFIG_SECTION, "vultrCopilot");
-  assert.equal(DEFAULT_INLINE_MODEL, "deepseek-v4.1-flash-1017:free");
+  assert.equal(DEFAULT_INLINE_MODEL, "deepseek-v4.1-flash-1214:free");
 });
 
 test("uses the documented inline suggestion defaults", () => {
@@ -31,6 +31,8 @@ test("the configured model trims and falls back to the default when empty", () =
   assert.equal(inlineModelId(undefined), DEFAULT_INLINE_MODEL);
   assert.equal(inlineModelId("  "), DEFAULT_INLINE_MODEL);
   assert.equal(inlineModelId("  glm-5.3  "), "glm-5.3");
+  assert.equal(inlineModelId("deepseek-v4.1-flash-1017:free"), "deepseek-v4.1-flash-1214:free");
+  assert.equal(inlineModelId("deepseek-v4.1-flash-1017"), "deepseek-v4.1-flash-1214");
 });
 
 test("clampNumber ignores non-numbers and clamps the rest", () => {
