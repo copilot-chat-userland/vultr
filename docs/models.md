@@ -43,18 +43,14 @@ Structured function calls use the OpenAI `tools` shape. The live catalog marks s
 
 ## Copilot SDK sessions
 
-The **Copilot** session runtime uses a separate model-discovery path from
-ordinary **Local** chat. Its BYOK bridge discovers effort options specifically
-from `configurationSchema.properties.reasoningEffort`. Keep that property
-separate from Context Window and other controls, with the model's supported
-values and a default from that list.
+[Copilot SDK sessions](https://github.com/copilot-chat-userland/kit/blob/main/docs/copilot-sdk-sessions.md)
+discover reasoning efforts through a separate path from Local chat and accept a
+fixed set of effort names.
 
-The SDK picker further restricts efforts to `none`, `minimal`, `low`, `medium`,
-`high`, `xhigh`, `max`, and `ultra`. Each model exposes only the intersection
-with its own corrected list, and selections translate to `reasoning_effort` on
-the request. Vultr's `ultra` tier is within that set, so it reaches the API on
-routes that accept it. Models without reasoning controls retain no effort picker
-or request parameter.
+Each model exposes only the intersection of those names with its own corrected
+list, and selections translate to `reasoning_effort` on the request. Vultr's
+`ultra` tier is within that set, so it reaches the API on routes that accept it.
+Models without reasoning controls retain no effort picker or request parameter.
 
 ## Pricing and usage
 
