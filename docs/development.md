@@ -113,7 +113,7 @@ User-visible changes include a Changeset:
 npm run changeset
 ```
 
-Changesets maintains a version PR on `main`. Merging that PR publishes to the Visual Studio Marketplace using the repository's `VSCE_PAT` secret and attaches the VSIX to a GitHub release. Existing version tags prevent duplicate publication; the version command synchronizes the lockfile.
+Changesets maintains a version PR on `main`. Merging that PR publishes to the Visual Studio Marketplace with trusted publishing (GitHub Actions OIDC, no stored token) and attaches the VSIX to a GitHub release. Existing version tags prevent duplicate publication; the version command synchronizes the lockfile.
 
 The package contains compiled runtime files, Marketplace metadata, the changelog, license, README, and icon. Source, tests, maps, repository automation, docs, secrets, and local artifacts are excluded by `.vscodeignore`.
 
